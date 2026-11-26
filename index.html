@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Prem Pavan | Computer Science Engineer &amp; AI Developer</title>
+<meta content="Portfolio of Prem Pavan featuring AI, machine learning, cybersecurity, NLP, and software development projects." name="description"/>
+<meta content="#0a0a0a" name="theme-color"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#6366f1",
+            secondary: "#10b981",
+            dark: "#111111",
+            darker: "#0a0a0a",
+            light: "#f9fafb",
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+    body {
+      font-family: "Inter", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.1),
+        0 10px 10px -5px rgba(16, 185, 129, 0.1);
+    }
+
+    .skill-pill {
+      transition: all 0.3s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, #6366f1, #10b981);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -35px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 1.5s ease;
+    }
+
+    .section-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section-fade.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+  </style>
+</head>
+<body class="bg-dark text-light">
+<!-- Header/Navigation -->
+<header
+  class="fixed w-full bg-darker bg-opacity-90 backdrop-blur-sm z-50 border-b border-gray-800"
+>
+  <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+    <div class="flex items-center">
+      <div
+        class="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-white font-bold text-xl"
+      >K</div>
+      <h1 class="ml-3 text-xl font-bold">
+        Koppula <span class="gradient-text">Prem Pavan</span>
+      </h1>
+    </div>
+    <nav class="hidden md:flex space-x-8">
+      <a href="#home" class="nav-link text-gray-300 hover:text-white transition">Home</a>
+      <a href="#about" class="nav-link text-gray-300 hover:text-white transition">About</a>
+      <a href="#experience" class="nav-link text-gray-300 hover:text-white transition">Experience</a>
+      <a href="#projects" class="nav-link text-gray-300 hover:text-white transition">Projects</a>
+      <a href="#skills" class="nav-link text-gray-300 hover:text-white transition">Skills</a>
+      <a href="#contact" class="nav-link text-gray-300 hover:text-white transition">Contact</a>
+    </nav>
+    <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white" aria-label="Toggle navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden bg-darker border-t border-gray-800 px-4 py-2">
+    <a href="#home" class="block py-2 text-gray-300 hover:text-white">Home</a>
+    <a href="#about" class="block py-2 text-gray-300 hover:text-white">About</a>
+    <a href="#experience" class="block py-2 text-gray-300 hover:text-white">Experience</a>
+    <a href="#projects" class="block py-2 text-gray-300 hover:text-white">Projects</a>
+    <a href="#skills" class="block py-2 text-gray-300 hover:text-white">Skills</a>
+    <a href="#contact" class="block py-2 text-gray-300 hover:text-white">Contact</a>
+  </div>
+</header>
+<!-- Hero Section -->
+<section class="min-h-screen flex items-center justify-center pt-16 bg-gradient-to-b from-darker to-dark" id="home">
+<div class="container mx-auto px-4 py-16 flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 mb-10 md:mb-0">
+<h1 class="text-4xl md:text-6xl font-bold mb-4">
+          Hi, I'm <span class="gradient-text">Prem Pavan</span>
+</h1>
+<h2 class="text-2xl md:text-3xl text-gray-300 mb-6">
+          Computer Science Engineer
+        </h2>
+<p class="text-gray-400 text-lg mb-8 max-w-lg">
+          Passionate about technology with expertise in Python, Machine
+          Learning, and Web Development. Currently pursuing B.Tech in Computer
+          Science at Raghu Engineering College.
+        </p>
+<div class="flex flex-wrap gap-4">
+<a class="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-lg hover:opacity-90 transition shadow-lg" href="#contact">Get In Touch</a>
+<a class="px-6 py-3 bg-transparent border border-primary text-primary font-medium rounded-lg hover:bg-primary hover:bg-opacity-10 transition" href="#projects">View Projects</a>
+</div>
+</div>
+<div class="md:w-1/2 flex justify-center">
+<div class="relative">
+<div class="w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-r from-primary to-secondary p-1">
+<div class="w-full h-full rounded-full bg-dark flex items-center justify-center overflow-hidden">
+<img alt="Prem Pavan's profile picture" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'" src="D:\portfolio-site\Gemini_Generated_Image_dn1n98dn1n98dn1n.png"/>
+</div>
+</div>
+<div class="absolute -bottom-4 -right-4 bg-darker p-4 rounded-lg shadow-xl border border-gray-800">
+<div class="flex items-center space-x-2">
+<div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+<span class="text-sm font-medium">Available for opportunities</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-20 bg-darker section-fade" id="about">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold mb-2">
+        About <span class="gradient-text">Me</span>
+</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mb-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="col-span-2">
+<p class="text-gray-300 mb-6">
+            I am a Computer Science Engineering student at Raghu Engineering
+            College with a strong foundation in programming languages and
+            technologies. My academic journey has equipped me with skills in
+            Python, C++, JavaScript, and various frameworks.
+          </p>
+<p class="text-gray-300 mb-6">
+            I'm particularly interested in Machine Learning, Cybersecurity, and
+            Web Development, with hands-on experience through internships and
+            projects. My goal is to leverage technology to solve real-world
+            problems and create innovative solutions.
+          </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+<div class="bg-dark p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-4">Education</h3>
+<ul class="space-y-4 pl-6 relative">
+<li class="timeline-item pl-6">
+<div class="timeline-dot"></div>
+<h4 class="font-medium">B.Tech in Computer Science</h4>
+<p class="text-gray-400">Raghu Engineering College</p>
+<p class="text-gray-500 text-sm">2022 - 2026  | CGPA: 9.0</p>
+</li>
+<li class="timeline-item pl-6">
+<div class="timeline-dot"></div>
+<h4 class="font-medium">Intermediate</h4>
+<p class="text-gray-400">Sri Chaitanya Junior College</p>
+<p class="text-gray-500 text-sm">2020 - 2022 | 80.0%</p>
+</li>
+<li class="timeline-item pl-6">
+<div class="timeline-dot"></div>
+<h4 class="font-medium">SSC</h4>
+<p class="text-gray-400">Bhashyam Public School</p>
+<p class="text-gray-500 text-sm">2019 - 2020 | 98.8%</p>
+</li>
+</ul>
+</div>
+<div class="bg-dark p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-4">Positions of Responsibility</h3>
+<ul class="space-y-4">
+<li class="flex">
+<div class="mr-4 text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m-3-7a9 9 0 100 18 9 9 0 000-18z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h4 class="font-medium">Lead Developer, Coding</h4>
+<p class="text-gray-400">
+                      Lead a team to build and deploy projects in Python and
+                      JavaScript
+                    </p>
+</div>
+</li>
+<li class="flex">
+<div class="mr-4 text-primary">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m-3-7a9 9 0 100 18 9 9 0 000-18z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h4 class="font-medium">Organizing Member, Hackathon 2023</h4>
+<p class="text-gray-400">
+                      Organized and managed technical events and workshops
+                    </p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div aria-label="Contact Information" class="bg-dark p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-4">Contact Information</h3>
+<ul class="space-y-3">
+<li class="flex items-center">
+<div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mr-3">
+<svg aria-hidden="true" class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m-3-7a9 9 0 100 18 9 9 0 000-18z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-gray-300" id="email">kprempavan2005@gmail.com</span>
+</li>
+<li class="flex items-center">
+<div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mr-3">
+<svg aria-hidden="true" class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 8v4l3 3m-3-7a9 9 0 100 18 9 9 0 000-18z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<span class="text-gray-300">Visakhapatnam, India</span>
+</li>
+</ul>
+</div>
+<div aria-label="Contact links" class="mt-8 pt-7 border-t border-gray-800">
+<h3 class="text-xl font-semibold mb-2">Connect <span class="gradient-text">With Me</span></h3>
+<p class="text-gray-400 text-sm mb-5">Find me online and feel free to reach out.</p>
+<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+<a aria-label="Email Prem Pavan" class="group inline-flex items-center gap-3 text-gray-300 hover:text-white transition" href="mailto:kprempavan2005@gmail.com">
+<span class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center text-primary group-hover:border-primary group-hover:bg-primary group-hover:bg-opacity-10 transition"><i aria-hidden="true" class="fas fa-envelope"></i></span><span class="font-medium">Email</span>
+</a>
+<a aria-label="Open Prem Pavan on GitHub" class="group inline-flex items-center gap-3 text-gray-300 hover:text-white transition" href="https://github.com/Prempava" rel="noopener noreferrer" target="_blank"><span class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center text-white group-hover:border-primary group-hover:bg-primary group-hover:bg-opacity-10 transition"><i aria-hidden="true" class="fab fa-github"></i></span><span class="font-medium">GitHub</span></a>
+<a aria-label="Open Prem Pavan on LinkedIn" class="group inline-flex items-center gap-3 text-gray-300 hover:text-white transition" href="https://www.linkedin.com/in/prem-pavan-01aa75298/" rel="noopener noreferrer" target="_blank"><span class="w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center text-blue-400 group-hover:border-primary group-hover:bg-primary group-hover:bg-opacity-10 transition"><i aria-hidden="true" class="fab fa-linkedin-in"></i></span><span class="font-medium">LinkedIn</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="py-20 mb-20 bg-dark section-fade" id="experience">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold mb-2">
+        Work <span class="gradient-text">Experience</span>
+</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mb-10"></div>
+<div class="bg-darker p-8 rounded-xl border border-gray-800 shadow-lg mb-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+<div>
+<h3 class="text-2xl font-bold">Intern</h3>
+<p class="text-primary">SuPrazo Technologies</p>
+</div>
+</div>
+<p class="text-gray-300">Internship experience at SuPrazo Technologies.</p>
+</div>
+<div class="bg-darker p-8 rounded-xl border border-gray-800 shadow-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-6">
+<div>
+<h3 class="text-2xl font-bold">Cybersecurity Internship</h3>
+<p class="text-primary">AvaIntern</p>
+</div>
+<div class="mt-2 md:mt-0">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-sm">Feb 2024 – Jun 2024</span>
+</div>
+</div>
+<ul class="space-y-3 text-gray-300 mb-6">
+<li class="flex">
+<svg class="h-5 w-5 mr-2 text-secondary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>
+              Completed a 3-month cybersecurity internship focused on network
+              security, penetration testing, and secure coding practices.
+            </span>
+</li>
+</ul>
+<div class="flex items-center text-gray-400 text-sm">
+<svg class="h-5 w-5 mr-1 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Internship ID: AVA-2022-1999574</span>
+</div>
+</div>
+<div class="mt-12 text-center">
+<h3 class="text-xl font-semibold mb-4">Certifications &amp; Workshops</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">Artificial Intelligence Certification</h4>
+<p class="text-gray-400 text-sm">Accenture</p>
+</div>
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<!-- icon corrected -->
+<path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">NPTEL Certification</h4>
+<p class="text-gray-400 text-sm">C Programming</p>
+</div>
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">Google Cloud Fundamentals</h4>
+<p class="text-gray-400 text-sm">Google</p>
+</div>
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">AWS Cloud Foundations</h4>
+<p class="text-gray-400 text-sm">EDU Skill Certification</p>
+</div>
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">Business Entrepreneurship Workshop</h4>
+<p class="text-gray-400 text-sm">IIT Bhubaneswar</p>
+</div>
+<div class="bg-darker p-4 rounded-lg border border-gray-800 flex flex-col items-center">
+<div class="w-12 h-12 mb-3 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h4 class="font-medium">Intelligent Automation Virtual Internships</h4>
+<p class="text-gray-400 text-sm">Blue Prism</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="py-20 bg-darker section-fade" id="hackathons">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold mb-2">Hackathons <span class="gradient-text">&amp; Leadership</span></h2>
+<p class="text-gray-400 max-w-3xl mb-8">Technical event involvement and student-community contributions documented in my portfolio and public professional profile.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="card bg-dark rounded-xl p-6 border border-gray-800">
+<div class="flex items-center gap-3 mb-3"><i aria-hidden="true" class="fas fa-trophy text-2xl text-primary"></i><span class="text-sm text-primary font-semibold">TECHNICAL EVENT</span></div>
+<h3 class="text-xl font-bold mb-2">Hackathon Organizing Member</h3>
+<p class="text-gray-400 mb-2">2023</p>
+<p class="text-gray-400">Supported the organization and management of technical events and workshops as an organizing member.</p>
+</div>
+<div class="card bg-dark rounded-xl p-6 border border-gray-800">
+<div class="flex items-center gap-3 mb-3"><i aria-hidden="true" class="fas fa-users text-2xl text-primary"></i><span class="text-sm text-primary font-semibold">VOLUNTEERING &amp; LEADERSHIP</span></div>
+<h3 class="text-xl font-bold mb-2">Executive Assistance — Computer Society of India</h3>
+<p class="text-gray-400 mb-2">July 2023 – March 2025</p>
+<p class="text-gray-400">Contributed to student professional-community activities through the Computer Society of India.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-20 bg-darker section-fade" id="projects">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold mb-2">
+        My <span class="gradient-text">Projects</span>
+</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary my-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div aria-label="Fraud Detection project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+<i aria-hidden="true" class="fas fa-chart-line text-5xl text-white"></i>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">
+              Fraud Detection using Machine Learning
+            </h3>
+<p class="text-gray-400 mb-4">
+              Developed a fraud detection model using logistic regression and
+              random forest to analyze transactional data. Implemented Power BI
+              dashboards for visualization.
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Scikit-Learn</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Power BI</span>
+</div>
+<a class="text-primary hover:text-secondary transition flex items-center" href="https://github.com/Prempava" rel="noopener noreferrer" target="_blank">Explore GitHub profile <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a><p class="text-gray-500 text-xs mt-3">The public frauddetection repository currently has no source files; the project summary is based on the description shown on your GitHub profile.</p>
+</div>
+</div>
+<!-- Project 2 -->
+<div aria-label="Hotel Management System project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+<i aria-hidden="true" class="fas fa-hotel text-5xl text-white"></i>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Hotel Management System</h3>
+<p class="text-gray-400 mb-4">
+              Built a full-stack hotel management system with a dynamic frontend
+              and Flask-based backend. Integrated SQL for database management.
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">JavaScript</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">HTML/CSS</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Flask</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">SQL</span>
+</div>
+<a class="text-primary hover:text-secondary transition flex items-center" href="https://github.com/Prempava/hotel" rel="noopener noreferrer" target="_blank">View on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div>
+<!-- Project 3 -->
+<div aria-label="Movie Recommendation System project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+<i aria-hidden="true" class="fas fa-film text-5xl text-white"></i>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Movie Recommendation System</h3>
+<p class="text-gray-400 mb-4">
+              Built a Recommendation engine using content-based and
+              collaborative filtering techniques. Applied cosine similarity to
+              recommend movies.
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Pandas</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Scikit-Learn</span>
+</div>
+<a class="text-primary hover:text-secondary transition flex items-center" href="https://github.com/Prempava/movie-recommendation" rel="noopener noreferrer" target="_blank">View on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div>
+<div aria-label="Movie Recommendation System project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+<i aria-hidden="true" class="fas fa-user-check text-5xl text-white"></i>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2"> Face Detection System</h3>
+<p class="text-gray-400 mb-4">
+              Designed a real-time face detection system using OpenCV and Haar cascades.
+              Integrated camera module for continuous scanning and detection
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">OpenCV</span>
+</div>
+<a class="text-primary hover:text-secondary transition flex items-center" href="https://github.com/Prempava/facedetection" rel="noopener noreferrer" target="_blank">View on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div>
+<!-- Project 4 -->
+<div aria-label="AI in Healthcare project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+<i aria-hidden="true" class="fas fa-heart-pulse text-5xl text-white"></i>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">AI in Healthcare</h3>
+<p class="text-gray-400 mb-4">
+              Created a predictive model to identify potential health risks using
+              patient data and monitor daily challenges.
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Machine Learning</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">MATLAB</span>
+</div>
+<a class="text-primary hover:text-secondary transition flex items-center" href="#contact">Discuss Project
+              <svg aria-hidden="true" class="h-4 w-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- New Project: Insider Threat Detection System -->
+<div aria-label="Insider Threat Detection System project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex flex-col items-center justify-center text-white px-6 text-center">
+<i aria-hidden="true" class="fas fa-shield-alt text-5xl mb-3"></i>
+<span class="text-sm font-semibold tracking-wide">AI-POWERED CYBERSECURITY</span>
+</div>
+<div class="p-6">
+<div class="flex flex-wrap items-center gap-2 mb-3">
+<span class="bg-green-500 bg-opacity-10 text-green-400 px-3 py-1 rounded-full text-xs">Academic Prototype / Early MVP</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Insider Threat Detection System Using AI</h3>
+<p class="text-gray-400 mb-4">
+              Built an integrated security-monitoring prototype that analyses potentially suspicious employee activity. It combines machine-learning experiments, DLP scanning, facial authentication, Windows USB monitoring and an analyst dashboard.
+            </p>
+<p class="text-gray-400 mb-4">
+              Its email-security module uses Gmail OAuth, local Qwen3 4B analysis through Ollama, rule-based detection and risk fusion. It stores results in SQLite and can send risk-based employee warning emails. The core email notification workflow has been demonstrated; detection accuracy and production readiness still require further validation.
+            </p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">FastAPI</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">SQLite</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Scikit-learn</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">TensorFlow / Keras</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Ollama / Qwen3 4B</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Gmail API</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">OpenCV</span>
+</div>
+<a aria-label="Contact me about the Insider Threat Detection System" class="text-primary hover:text-secondary transition inline-flex items-center" href="https://github.com/Prempava" rel="noopener noreferrer" target="_blank">Explore my GitHub profile <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div>
+<div aria-label="Insurance Policy Question Answering project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex flex-col items-center justify-center text-white px-6 text-center">
+<i aria-hidden="true" class="fas fa-file-shield text-5xl mb-3"></i>
+<span class="text-sm font-semibold tracking-wide">NLP • RETRIEVAL-AUGMENTED QA</span>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Insurance Policy Question-Answering System</h3>
+<p class="text-gray-400 mb-4">Built a document question-answering workflow for insurance policies. It parses PDF and DOCX files, splits content into chunks, creates vector embeddings, retrieves relevant clauses with FAISS, and uses Flan-T5 to generate structured answers and extract policy details.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Unstructured</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">LangChain</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">FAISS</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Flan-T5</span>
+</div>
+<a class="text-primary hover:text-secondary transition inline-flex items-center" href="https://github.com/Prempava/Insurance-Policy-QA-System" rel="noopener noreferrer" target="_blank">View on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div><div aria-label="Python Mini Games project" class="card bg-dark rounded-xl overflow-hidden border border-gray-800">
+<div class="h-48 bg-gradient-to-r from-primary to-secondary flex flex-col items-center justify-center text-white px-6 text-center">
+<i aria-hidden="true" class="fas fa-gamepad text-5xl mb-3"></i>
+<span class="text-sm font-semibold tracking-wide">PYTHON MINI GAMES</span>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-bold mb-2">Python Mini Games</h3>
+<p class="text-gray-400 mb-4">A collection of small Python games, including a Rock-Paper-Scissors game with computer-generated choices and a Turtle-based Snake game with keyboard controls, scoring, food collection, and collision handling.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Python</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Turtle</span>
+<span class="bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-full text-xs">Random</span>
+</div>
+<a class="text-primary hover:text-secondary transition inline-flex items-center" href="https://github.com/Prempava/minorprojects" rel="noopener noreferrer" target="_blank">View on GitHub <i aria-hidden="true" class="fas fa-arrow-up-right-from-square text-sm ml-2"></i></a>
+</div>
+</div></div>
+<div class="text-center mt-10"><a class="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary text-primary hover:bg-primary hover:bg-opacity-10 transition" href="https://github.com/Prempava?tab=repositories" rel="noopener noreferrer" target="_blank">View all GitHub repositories</a></div></div>
+</section>
+<!-- Skills Section -->
+<section class="py-20 bg-dark section-fade" id="skills">
+<div class="container mx-auto px-4">
+<h2 class="text-3xl font-bold mb-2">
+        My <span class="gradient-text">Skills</span>
+</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mb-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Programming Languages -->
+<div class="bg-darker p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-6">Programming Languages</h3>
+<ul class="space-y-4">
+<li>
+<div class="flex justify-between mb-1">
+<span>Python</span>
+<span>90%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="90" class="progress-fill" style="width: 90%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>C &amp; C++</span>
+<span>80%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="80" class="progress-fill" style="width: 80%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>JavaScript</span>
+<span>75%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="progress-fill" style="width: 75%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>Java</span>
+<span>70%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="70" class="progress-fill" style="width: 70%"></div>
+</div>
+</li>
+</ul>
+</div>
+<!-- Tools & Frameworks -->
+<div class="bg-darker p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-6">Tools &amp; Frameworks</h3>
+<ul class="space-y-4">
+<li>
+<div class="flex justify-between mb-1">
+<span>VS Code</span>
+<span>95%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="95" class="progress-fill" style="width: 95%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>Google Cloud</span>
+<span>80%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="80" class="progress-fill" style="width: 80%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>Microsoft BI</span>
+<span>75%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="progress-fill" style="width: 75%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>Power BI</span>
+<span>70%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="70" class="progress-fill" style="width: 70%"></div>
+</div>
+</li>
+</ul>
+</div>
+<!-- Technologies -->
+<div class="bg-darker p-6 rounded-lg border border-gray-800">
+<h3 class="text-xl font-semibold mb-6">Technologies</h3>
+<ul class="space-y-4">
+<li>
+<div class="flex justify-between mb-1">
+<span>Machine Learning</span>
+<span>85%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="85" class="progress-fill" style="width: 85%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>Flask Framework</span>
+<span>80%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="80" class="progress-fill" style="width: 80%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>OpenCV</span>
+<span>70%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="70" class="progress-fill" style="width: 70%"></div>
+</div>
+</li>
+<li>
+<div class="flex justify-between mb-1">
+<span>SQL</span>
+<span>75%</span>
+</div>
+<div class="progress-bar">
+<div aria-valuemax="100" aria-valuemin="0" aria-valuenow="75" class="progress-fill" style="width: 75%"></div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section aria-labelledby="contact-heading" class="py-20 bg-darker section-fade" id="contact">
+<div class="container mx-auto px-4 max-w-3xl">
+<h2 class="text-3xl font-bold mb-2" id="contact-heading">
+        Get in <span class="gradient-text">Touch</span>
+</h2>
+<div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mb-10"></div>
+<p class="text-gray-300 mb-8">
+        Feel free to send me a message regarding project collaborations,
+        job opportunities, or just to say hello!
+      </p>
+<form class="space-y-6" id="contact-form">
+<div>
+<label class="block mb-2 text-sm font-medium text-gray-300" for="name">Name</label>
+<input class="w-full p-3 rounded bg-dark border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" id="name" name="name" placeholder="Your full name" required="" type="text"/>
+<p aria-live="assertive" class="mt-1 text-red-500 text-sm hidden" id="name-error">
+            Please enter your name.
+          </p>
+</div>
+<div>
+<label class="block mb-2 text-sm font-medium text-gray-300" for="email">Email</label>
+<input class="w-full p-3 rounded bg-dark border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" id="email-input" name="email" placeholder="Your email address" required="" type="email"/>
+<p aria-live="assertive" class="mt-1 text-red-500 text-sm hidden" id="email-error">
+            Please enter a valid email address.
+          </p>
+</div>
+<div>
+<label class="block mb-2 text-sm font-medium text-gray-300" for="message">Message</label>
+<textarea class="w-full p-3 rounded bg-dark border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary" id="message" name="message" placeholder="Write your message here..." required="" rows="4"></textarea>
+<p aria-live="assertive" class="mt-1 text-red-500 text-sm hidden" id="message-error">
+            Please enter your message.
+          </p>
+</div>
+<button class="px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-lg hover:opacity-90 transition shadow-lg" type="submit">
+          Send Message
+        </button>
+<p aria-live="polite" class="text-gray-400 text-sm mt-4" id="form-note">
+          Your email application will open with your message ready. You will need to press Send there.
+        </p>
+</form>
+</div>
+</section>
+<script>
+    // Mobile Menu Toggle
+    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+    mobileMenuButton.addEventListener("click", () => {
+      const isOpening = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden");
+      mobileMenuButton.setAttribute("aria-expanded", String(isOpening));
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Section fade-in on scroll
+    document.addEventListener("DOMContentLoaded", () => {
+      const fadeSections = document.querySelectorAll(".section-fade");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      fadeSections.forEach((section) => observer.observe(section));
+    });
+
+    // Contact form: validate and open a pre-filled email (no fake delivery confirmation).
+    const contactForm = document.getElementById("contact-form");
+    const nameInput = contactForm.querySelector("#name");
+    const emailInput = contactForm.querySelector("#email-input");
+    const messageInput = contactForm.querySelector("#message");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = ["name", "email", "message"];
+      fields.forEach((field) => document.getElementById(field + "-error").classList.add("hidden"));
+
+      let hasError = false;
+      if (!nameInput.value.trim()) {
+        document.getElementById("name-error").classList.remove("hidden");
+        hasError = true;
+      }
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        document.getElementById("email-error").classList.remove("hidden");
+        hasError = true;
+      }
+      if (!messageInput.value.trim()) {
+        document.getElementById("message-error").classList.remove("hidden");
+        hasError = true;
+      }
+      if (hasError) return;
+
+      const subject = encodeURIComponent("Portfolio contact from " + nameInput.value.trim());
+      const body = encodeURIComponent(
+        "Name: " + nameInput.value.trim() + "\n" +
+        "Email: " + emailInput.value.trim() + "\n\n" +
+        messageInput.value.trim()
+      );
+      document.getElementById("form-note").textContent =
+        "Your email application should open now. Review the message and press Send to deliver it.";
+      window.location.href = "mailto:kprempavan2005@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Copy your chosen profile photo into this folder and name it profile.jpg. The website references assets/profile.jpg.
